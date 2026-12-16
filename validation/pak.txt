@@ -1,0 +1,5 @@
+PASS V13 footer, file inventory, checksums, deterministic build, independent LSLib extraction
+PASS metadata, 2 players, three zero-AP switches, skill ID bindings
+PASS only one icon reference changed from the live PAK
+PASS all three icons found in local vanilla atlas
+SHA256 7774177c4c64a8496643306327d2cd55d10e2d9d88dc98a5fa0ae068c43d2290

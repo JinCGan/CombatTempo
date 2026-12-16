@@ -1,0 +1,167 @@
+#INCLUDE GLO_CombatComments
+INIT
+CHARACTER:__Me
+INT:%CT20_Applied = -1
+
+USING GLO_CombatComments
+
+EVENTS
+
+EVENT CT20_Init
+ON
+    OnInit()
+ACTIONS
+    StartTimer("CT20_Boot", 1.0, 0)
+
+EVENT CT20_Load
+ON
+    OnLoaded(_,_,_,_)
+ACTIONS
+    StartTimer("CT20_Boot", 1.0, 0)
+
+EVENT CT20_Create
+ON
+    OnCharacterCreationStopped(__Me)
+ACTIONS
+    StartTimer("CT20_Boot", 1.0, 0)
+
+EVENT CT20_Join
+ON
+    OnTimer("CT20_Boot")
+ACTIONS
+    StopTimer("CT20_Pulse")
+    StartTimer("CT20_Pulse", 2.0, -1)
+    CallFunction("CT20_Apply")
+
+EVENT CT20_Periodic
+ON
+    OnTimer("CT20_Pulse")
+ACTIONS
+    CallFunction("CT20_Apply")
+
+EVENT CT20_Battle
+ON
+    OnCombatStarted()
+ACTIONS
+    CallFunction("CT20_Apply")
+
+EVENT CT20_ToHalf
+ON
+    OnSkillCast(__Me, Shout_CT20_Normal)
+ACTIONS
+    GlobalClearEvent("CT20_Double")
+    GlobalSetEvent("CT20_Half")
+    DisplayText(__Me, "CT20_Half_Name", 2.0)
+
+EVENT CT20_ToDouble
+ON
+    OnSkillCast(__Me, Shout_CT20_Half)
+ACTIONS
+    GlobalSetEvent("CT20_Double")
+    GlobalClearEvent("CT20_Half")
+    DisplayText(__Me, "CT20_Double_Name", 2.0)
+
+EVENT CT20_ToNormal
+ON
+    OnSkillCast(__Me, Shout_CT20_Double)
+ACTIONS
+    GlobalClearEvent("CT20_Half")
+    GlobalClearEvent("CT20_Double")
+    DisplayText(__Me, "CT20_Normal_Name", 2.0)
+
+EVENT CT20_HalfChanged
+ON
+    OnGlobalEventSet("CT20_Half")
+ACTIONS
+    CallFunction("CT20_Defer")
+
+EVENT CT20_FastChanged
+ON
+    OnGlobalEventSet("CT20_Double")
+ACTIONS
+    CallFunction("CT20_Defer")
+
+EVENT CT20_StopChanged
+ON
+    OnGlobalEventCleared("CT20_Double")
+ACTIONS
+    CallFunction("CT20_Defer")
+
+EVENT CT20_AfterCast
+ON
+    OnFunction("CT20_Defer")
+ACTIONS
+    StopTimer("CT20_Settle")
+    StartTimer("CT20_Settle", 0.6, 0)
+
+EVENT CT20_Settled
+ON
+    OnTimer("CT20_Settle")
+ACTIONS
+    CallFunction("CT20_Apply")
+
+EVENT CT20_Refresh
+ON
+    OnFunction("CT20_Apply")
+ACTIONS
+    IF "c1|c2"
+        CharacterIsInParty(__Me)
+        CharacterIsPlayer(__Me)
+    THEN
+        IF "!c1&!c2"
+            CharacterInCreation(__Me, _)
+            CharacterIsDead(__Me)
+        THEN
+            IF "c1"
+                GlobalGetEvent("CT20_Double")
+            THEN
+                IF "!c1"
+                    IsEqual(%CT20_Applied, 2)
+                THEN
+                    CallFunction("CT20_Remove")
+                    CharacterAddSkill("Shout_CT20_Double")
+                    Set(%CT20_Applied, 2)
+                ENDIF
+            ELSE
+                IF "c1"
+                    GlobalGetEvent("CT20_Half")
+                THEN
+                    IF "!c1"
+                        IsEqual(%CT20_Applied, 1)
+                    THEN
+                        CallFunction("CT20_Remove")
+                        CharacterAddSkill("Shout_CT20_Half")
+                        Set(%CT20_Applied, 1)
+                    ENDIF
+                ELSE
+                    IF "!c1"
+                        IsEqual(%CT20_Applied, 0)
+                    THEN
+                        CallFunction("CT20_Remove")
+                        CharacterAddSkill("Shout_CT20_Normal")
+                        Set(%CT20_Applied, 0)
+                    ENDIF
+                ENDIF
+            ENDIF
+        ENDIF
+    ENDIF
+
+EVENT CT20_Cleanup
+ON
+    OnFunction("CT20_Remove")
+ACTIONS
+    IF "c1"
+        IsEqual(%CT20_Applied, 0)
+    THEN
+        CharacterRemoveSkill(Shout_CT20_Normal)
+    ENDIF
+    IF "c1"
+        IsEqual(%CT20_Applied, 1)
+    THEN
+        CharacterRemoveSkill(Shout_CT20_Half)
+    ENDIF
+    IF "c1"
+        IsEqual(%CT20_Applied, 2)
+    THEN
+        CharacterRemoveSkill(Shout_CT20_Double)
+    ENDIF

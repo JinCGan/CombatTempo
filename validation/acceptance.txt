@@ -1,0 +1,52 @@
+OK  ignore unrelated filename
+OK  reject same filename with unsupported SHA-256
+OK  menu and empty party
+OK  exploration
+OK  stale combat id
+OK  one player exploring
+OK  different combats
+OK  master switch off
+OK  independent of active team
+OK  invalid multiplier
+OK  leaving battle
+OK  invalid party length
+OK  disabled makes no writes
+OK  host advances both clocks
+OK  no per-frame rewrites
+OK  1.5x rounding
+OK  leaving host role restores server
+OK  guest only advances local rendering
+OK  exit and repeated restore
+OK  second write failure rolls back first
+OK  preserve another tool's change
+OK  reject unexpected initial frequency
+OK  unavailable skill list
+OK  empty skill list
+OK  other mod not recognized
+OK  normal marker
+OK  skill in linked list
+OK  double marker
+OK  no prefix match
+OK  truncated key
+OK  transient duplicate states
+OK  skill and map key disagree
+OK  bounded list cycle
+OK  unsupported bucket count
+OK  unsupported skill count
+OK  incomplete skill table
+OK  unmarked companion does not hide marked protagonist
+OK  disagreement
+OK  ambiguous state falls back
+OK  unknown signal ignored
+OK  exploration unchanged
+OK  late guest stays at 1x until its own signal
+OK  guest follows locally only
+OK  temporary mismatch restores guest
+OK  1.5x on both sides
+OK  local pause has no peer acknowledgement
+OK  local resume
+OK  split party
+OK  skill removed
+OK  switch to 1x in combat
+OK  end combat
+PASS 51 checks

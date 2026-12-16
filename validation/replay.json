@@ -1,0 +1,90 @@
+{
+  "mode": "live single-player host, guest replay simulated",
+  "actual_steam_coop": false,
+  "archive_tested": "c0e229ec414e291e106f98a8529e38c8e0b3e5d4a9ad767e71198870069018db",
+  "controller_tested": "46c9759251058c3482401c7ad02564227c8b1e9f2bcf7ef3e43d4875746860f0",
+  "samples": 4167,
+  "same_skill_samples": 4167,
+  "trace_sha256": "f71d3542f59167bab0fcd43ce173ec382aba190e359fae309d30aabf0eb59812",
+  "host_pause_interval": [
+    123.1775,
+    130.7747
+  ],
+  "transient_samples": 6,
+  "max_observed_delay_s": 0.1422,
+  "simulated_guest_samples": 4167,
+  "segments": [
+    {
+      "start": 0.0007,
+      "seconds": 97.754,
+      "skill": "Double",
+      "combat": 0,
+      "target": 1.0,
+      "local": 1.0,
+      "world": 1.0
+    },
+    {
+      "start": 97.9677,
+      "seconds": 25.139,
+      "skill": "Double",
+      "combat": 1,
+      "target": 2.0,
+      "local": 2.0,
+      "world": 2.0
+    },
+    {
+      "start": 123.1775,
+      "seconds": 7.526,
+      "skill": "Double",
+      "combat": 1,
+      "target": 1.0,
+      "local": 1.0,
+      "world": 0.9999
+    },
+    {
+      "start": 130.7747,
+      "seconds": 19.39,
+      "skill": "Double",
+      "combat": 1,
+      "target": 2.0,
+      "local": 2.0,
+      "world": 2.0001
+    },
+    {
+      "start": 150.2356,
+      "seconds": 5.823,
+      "skill": "Normal",
+      "combat": 1,
+      "target": 1.0,
+      "local": 1.0,
+      "world": 1.0
+    },
+    {
+      "start": 156.2721,
+      "seconds": 47.38,
+      "skill": "Half",
+      "combat": 1,
+      "target": 1.5,
+      "local": 1.5,
+      "world": 1.5
+    },
+    {
+      "start": 203.7939,
+      "seconds": 63.995,
+      "skill": "Double",
+      "combat": 1,
+      "target": 2.0,
+      "local": 2.0,
+      "world": 2.0
+    },
+    {
+      "start": 267.9366,
+      "seconds": 28.016,
+      "skill": "Double",
+      "combat": 0,
+      "target": 1.0,
+      "local": 0.9799,
+      "world": 0.9994
+    }
+  ]
+}
